@@ -77,27 +77,108 @@ const char *DebuggerWindow::GameSceneName(int s)
 }
 const char *DebuggerWindow::ZombiePhaseName(ZombiePhase p)
 {
-	switch (p)
-	{
-	case PHASE_ZOMBIE_NORMAL:
-		return "Normal";
-	case PHASE_ZOMBIE_DYING:
-		return "Dying";
-	case PHASE_ZOMBIE_BURNED:
-		return "Burned";
-	case PHASE_ZOMBIE_MOWERED:
-		return "Mowered";
-	case PHASE_DIGGER_TUNNELING:
-		return "Tunneling";
-	case PHASE_POGO_BOUNCING:
-		return "Pogo";
-	case PHASE_BUNGEE_DIVING:
-		return "Bungee";
-	case PHASE_DANCER_DANCING_IN:
-		return "Dancing";
-	default:
-		return "Other";
-	}
+	static constexpr const char *names[] = {
+		"Normal",                              // PHASE_ZOMBIE_NORMAL
+		"Dying",                               // PHASE_ZOMBIE_DYING
+		"Burned",                              // PHASE_ZOMBIE_BURNED
+		"Mowered",                             // PHASE_ZOMBIE_MOWERED
+		"Bungee Diving",                       // PHASE_BUNGEE_DIVING
+		"Bungee Screaming",                    // PHASE_BUNGEE_DIVING_SCREAMING
+		"Bungee At Bottom",                    // PHASE_BUNGEE_AT_BOTTOM
+		"Bungee Grabbing",                     // PHASE_BUNGEE_GRABBING
+		"Bungee Rising",                       // PHASE_BUNGEE_RISING
+		"Bungee Hit Ouchy",                    // PHASE_BUNGEE_HIT_OUCHY
+		"Bungee Cutscene",                     // PHASE_BUNGEE_CUTSCENE
+		"Polevaulter Pre Vault",               // PHASE_POLEVAULTER_PRE_VAULT
+		"Polevaulter In Vault",                // PHASE_POLEVAULTER_IN_VAULT
+		"Polevaulter Post Vault",              // PHASE_POLEVAULTER_POST_VAULT
+		"Rising From Grave",                   // PHASE_RISING_FROM_GRAVE
+		"Jack In Box Running",                 // PHASE_JACK_IN_THE_BOX_RUNNING
+		"Jack In Box Popping",                 // PHASE_JACK_IN_THE_BOX_POPPING
+		"Bobsled Sliding",                     // PHASE_BOBSLED_SLIDING
+		"Bobsled Boarding",                    // PHASE_BOBSLED_BOARDING
+		"Bobsled Crashing",                    // PHASE_BOBSLED_CRASHING
+		"Pogo Bouncing",                       // PHASE_POGO_BOUNCING
+		"Pogo High Bounce 1",                  // PHASE_POGO_HIGH_BOUNCE_1
+		"Pogo High Bounce 2",                  // PHASE_POGO_HIGH_BOUNCE_2
+		"Pogo High Bounce 3",                  // PHASE_POGO_HIGH_BOUNCE_3
+		"Pogo High Bounce 4",                  // PHASE_POGO_HIGH_BOUNCE_4
+		"Pogo High Bounce 5",                  // PHASE_POGO_HIGH_BOUNCE_5
+		"Pogo High Bounce 6",                  // PHASE_POGO_HIGH_BOUNCE_6
+		"Pogo Forward Bounce 2",               // PHASE_POGO_FORWARD_BOUNCE_2
+		"Pogo Forward Bounce 7",               // PHASE_POGO_FORWARD_BOUNCE_7
+		"Newspaper Reading",                   // PHASE_NEWSPAPER_READING
+		"Newspaper Maddening",                 // PHASE_NEWSPAPER_MADDENING
+		"Newspaper Mad",                       // PHASE_NEWSPAPER_MAD
+		"Digger Tunneling",                    // PHASE_DIGGER_TUNNELING
+		"Digger Rising",                       // PHASE_DIGGER_RISING
+		"Digger Tunneling Pause",              // PHASE_DIGGER_TUNNELING_PAUSE_WITHOUT_AXE
+		"Digger Rise Without Axe",             // PHASE_DIGGER_RISE_WITHOUT_AXE
+		"Digger Stunned",                      // PHASE_DIGGER_STUNNED
+		"Digger Walking",                      // PHASE_DIGGER_WALKING
+		"Digger Walking No Axe",               // PHASE_DIGGER_WALKING_WITHOUT_AXE
+		"Digger Cutscene",                     // PHASE_DIGGER_CUTSCENE
+		"Dancer Dancing In",                   // PHASE_DANCER_DANCING_IN
+		"Dancer Snapping",                     // PHASE_DANCER_SNAPPING_FINGERS
+		"Dancer Snapping Light",               // PHASE_DANCER_SNAPPING_FINGERS_WITH_LIGHT
+		"Dancer Snapping Hold",                // PHASE_DANCER_SNAPPING_FINGERS_HOLD
+		"Dancer Dancing Left",                 // PHASE_DANCER_DANCING_LEFT
+		"Dancer Walk To Raise",                // PHASE_DANCER_WALK_TO_RAISE
+		"Dancer Raise Left 1",                 // PHASE_DANCER_RAISE_LEFT_1
+		"Dancer Raise Right 1",                // PHASE_DANCER_RAISE_RIGHT_1
+		"Dancer Raise Left 2",                 // PHASE_DANCER_RAISE_LEFT_2
+		"Dancer Raise Right 2",                // PHASE_DANCER_RAISE_RIGHT_2
+		"Dancer Rising",                       // PHASE_DANCER_RISING
+		"Dolphin Walking",                     // PHASE_DOLPHIN_WALKING
+		"Dolphin Into Pool",                   // PHASE_DOLPHIN_INTO_POOL
+		"Dolphin Riding",                      // PHASE_DOLPHIN_RIDING
+		"Dolphin In Jump",                     // PHASE_DOLPHIN_IN_JUMP
+		"Dolphin Walking In Pool",             // PHASE_DOLPHIN_WALKING_IN_POOL
+		"Dolphin Walking No Dolphin",          // PHASE_DOLPHIN_WALKING_WITHOUT_DOLPHIN
+		"Snorkel Walking",                     // PHASE_SNORKEL_WALKING
+		"Snorkel Into Pool",                   // PHASE_SNORKEL_INTO_POOL
+		"Snorkel Walking In Pool",             // PHASE_SNORKEL_WALKING_IN_POOL
+		"Snorkel Up To Eat",                   // PHASE_SNORKEL_UP_TO_EAT
+		"Snorkel Eating In Pool",              // PHASE_SNORKEL_EATING_IN_POOL
+		"Snorkel Down From Eat",               // PHASE_SNORKEL_DOWN_FROM_EAT
+		"Zombiquarium Accel",                  // PHASE_ZOMBIQUARIUM_ACCEL
+		"Zombiquarium Drift",                  // PHASE_ZOMBIQUARIUM_DRIFT
+		"Zombiquarium Back And Forth",         // PHASE_ZOMBIQUARIUM_BACK_AND_FORTH
+		"Zombiquarium Bite",                   // PHASE_ZOMBIQUARIUM_BITE
+		"Catapult Launching",                  // PHASE_CATAPULT_LAUNCHING
+		"Catapult Reloading",                  // PHASE_CATAPULT_RELOADING
+		"Gargantuar Throwing",                 // PHASE_GARGANTUAR_THROWING
+		"Gargantuar Smashing",                 // PHASE_GARGANTUAR_SMASHING
+		"Imp Getting Thrown",                  // PHASE_IMP_GETTING_THROWN
+		"Imp Landing",                         // PHASE_IMP_LANDING
+		"Balloon Flying",                      // PHASE_BALLOON_FLYING
+		"Balloon Popping",                     // PHASE_BALLOON_POPPING
+		"Balloon Walking",                     // PHASE_BALLOON_WALKING
+		"Ladder Carrying",                     // PHASE_LADDER_CARRYING
+		"Ladder Placing",                      // PHASE_LADDER_PLACING
+		"Boss Enter",                          // PHASE_BOSS_ENTER
+		"Boss Idle",                           // PHASE_BOSS_IDLE
+		"Boss Spawning",                       // PHASE_BOSS_SPAWNING
+		"Boss Stomping",                       // PHASE_BOSS_STOMPING
+		"Boss Bungees Enter",                  // PHASE_BOSS_BUNGEES_ENTER
+		"Boss Bungees Drop",                   // PHASE_BOSS_BUNGEES_DROP
+		"Boss Bungees Leave",                  // PHASE_BOSS_BUNGEES_LEAVE
+		"Boss Drop RV",                        // PHASE_BOSS_DROP_RV
+		"Boss Head Enter",                     // PHASE_BOSS_HEAD_ENTER
+		"Boss Head Idle Before Spit",          // PHASE_BOSS_HEAD_IDLE_BEFORE_SPIT
+		"Boss Head Idle After Spit",           // PHASE_BOSS_HEAD_IDLE_AFTER_SPIT
+		"Boss Head Spit",                      // PHASE_BOSS_HEAD_SPIT
+		"Boss Head Leave",                     // PHASE_BOSS_HEAD_LEAVE
+		"Yeti Running",                        // PHASE_YETI_RUNNING
+		"Squash Pre Launch",                   // PHASE_SQUASH_PRE_LAUNCH
+		"Squash Rising",                       // PHASE_SQUASH_RISING
+		"Squash Falling",                      // PHASE_SQUASH_FALLING
+		"Squash Done Falling"                  // PHASE_SQUASH_DONE_FALLING
+	};
+
+	if (p < 0 || p >= (int)std::size(names))
+		return "???";
+	return names[p];
 }
 const char *DebuggerWindow::PlantStateName(PlantState s)
 {
